@@ -1,12 +1,12 @@
 # Regen-Cooled Rocket Engine Designer
 
-A design tool for liquid rocket thrust chambers. You give it the thrust, chamber pressure and propellants, and it:
+A design tool for liquid rocket thrust chambers. You give it the thrust, chamber pressure and propellants and it:
 
-1. computes the **combustion chemistry** (flame temperature, gas properties, c*, Isp) the same way NASA's CEA program does,
-2. sizes the **chamber and bell nozzle**,
-3. designs the **regenerative cooling channels** that keep the copper wall from melting, using real methane properties,
-4. checks the **wall stresses**, and
-5. exports the chamber as a **STEP/STL CAD model** for Fusion 360 or FEA.
+1. Computes the **combustion chemistry** (flame temperature, gas properties, c*, Isp) the same way NASA's CEA program does
+2. Sizes the **chamber and bell nozzle**
+3. Designs the **regenerative cooling channels** that keep the copper wall from melting, using real methane properties
+4. Checks the **wall stresses**
+5. Exports the chamber as a **STEP/STL CAD model** for Fusion 360 or FEA.
 
 ![Engine overview](figures/engine_overview.png)
 
@@ -132,12 +132,12 @@ print(e.summary(), channels, check)
 - The Rao bell angles are approximate chart values (±1°), and the material properties are typical values, not certified data.
 - The structural check is a simple strip-bending estimate, not an FEA.
 
-## Questions an interviewer might ask
+## Design decisions
 
-- **Why use the fuel as the coolant?** It's already flowing and it's cold, and the heat it picks up goes back into the engine, so no energy is thrown away.
-- **Why is the throat the critical point?** The gas there is moving at the speed of sound and is densest relative to its speed, so the heat-transfer coefficient peaks. Bartz scales it with (A_t/A)^0.9.
-- **Why not just make the wall thicker for strength?** A thicker wall means a bigger temperature drop through it, so the hot side gets hotter. Cooling wants a thin wall and strength wants a thick one.
-- **Why methane?** It's denser than hydrogen (smaller tanks), cleaner-burning than kerosene (less coking in the channels), and can be made on Mars. Its Isp sits between the two.
+- **Fuel as the coolant.** The methane is already flowing and cold, and the heat it absorbs goes back into the engine, so no energy is thrown away.
+- **Throat as the critical design point.** The gas reaches the speed of sound there, so the heat-transfer coefficient peaks; Bartz scales it with (A_t/A)^0.9. Channel sizing is driven by this region.
+- **Thin hot wall (0.8 mm).** A thicker wall is stronger but raises the temperature drop through it, making the hot side hotter. The design balances cooling against pressure stress, with channels bifurcating where ribs would be over-stressed.
+- **Methane as the fuel.** Denser than hydrogen (smaller tanks), cleaner-burning than kerosene (less coking in the channels), and producible on Mars, with Isp between the two.
 
 ## Author
 
