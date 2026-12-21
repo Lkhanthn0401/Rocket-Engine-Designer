@@ -1,0 +1,6 @@
+option,coolable,coolest_wall_K,limit_K,dp_budget_bar
+"Baseline: CuCrZr, 0.8 mm wall",False,833.6,800.0,37.5
+"Thinner wall: CuCrZr, 0.6 mm",False,829.3,800.0,37.5
+"Better alloy: GRCop-42, 0.8 mm",False,851.9,950.0,37.5
+"Both: GRCop-42, 0.6 mm",False,834.3,950.0,37.5
+Both + pump allowed 50% of pc for cooling,False,834.3,950.0,75.0
